@@ -11,6 +11,11 @@ Small Unity 2022.3 LTS project demonstrating testable architecture.
 - Pure C# `Inventory` (fixed slots, stacking, overflow returned to caller, atomic removal) and `ItemDefinition`.
 - `InventoryTests` covering stacking, overflow, atomic removal, change events, argument validation.
 
+## Branch 3: feature/03-inventory-save-load
+- `InventorySerializer` (JSON via `JsonUtility`) + `InventorySaveData`; items resolved by id on load.
+- `Inventory.GetStacks()` snapshot API.
+- `InventorySerializerTests`: round-trip, empty, unknown item, blank/invalid data, over-capacity.
+
 ## Run tests
 Unity: Window > General > Test Runner > Run All.
 CLI: `Unity -batchmode -projectPath . -runTests -testPlatform EditMode -testResults TestResults/edit.xml`

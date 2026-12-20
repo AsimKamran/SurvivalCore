@@ -29,6 +29,14 @@ namespace SurvivalCore.Inventory
             return total;
         }
 
+        /// <summary>Snapshot of current stacks in slot order (used for persistence).</summary>
+        public List<KeyValuePair<string, int>> GetStacks()
+        {
+            var result = new List<KeyValuePair<string, int>>(_slots.Count);
+            foreach (var s in _slots) result.Add(new KeyValuePair<string, int>(s.Item.Id, s.Count));
+            return result;
+        }
+
         /// <summary>Adds items; returns the number that did NOT fit.</summary>
         public int Add(ItemDefinition item, int count)
         {
